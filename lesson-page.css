@@ -1,0 +1,172 @@
+/* Import basic styles from the main stylesheet */
+@import url('style.css'); 
+
+/* Override body background to match your screenshot */
+body {
+    background-color: #f0fdf7; /* Using a clean, consistent light background */
+}
+
+/* --- Lessons Container Layout --- */
+.lessons-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.lessons-container h1 {
+    font-size: 2.2rem;
+    color: var(--text-color);
+    margin-bottom: 30px;
+    text-align: center; /* Center the "Explore Topics" title */
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 5px;
+    display: inline-block; /* Helps border fit content */
+}
+
+/* Center the H1 inside the container */
+.lessons-container {
+    text-align: center;
+}
+
+/* --- CORRECTED TOPIC GRID LAYOUT --- */
+.topic-grid {
+    /* Explicitly define 3 columns. This is the fix for the vertical layout. */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+    text-align: left; /* Reset text alignment for cards */
+}
+/* ----------------------------------- */
+
+
+/* --- Topic Card Styling (Rest of the CSS) --- */
+.topic-card {
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.topic-card:hover {
+    transform: translateY(-5px);
+}
+
+.topic-icon {
+    font-size: 3.5rem;
+    margin: 15px 0 10px;
+    color: var(--primary-color);
+}
+
+.topic-title {
+    font-size: 1.4rem;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+/* --- UNLOCKED State Styling --- */
+.unlocked {
+    border: 3px solid var(--primary-color);
+    cursor: pointer;
+}
+
+.unlocked .topic-icon {
+    color: var(--primary-color);
+}
+
+.unlocked-status {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 8px 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    background-color: var(--primary-color);
+    color: white;
+    border-bottom-right-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.unlocked-status .fa-check-circle {
+    color: var(--secondary-color);
+}
+
+.start-lesson-btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    padding: 10px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.start-lesson-btn:hover {
+    background-color: #388E3C;
+}
+
+/* --- LOCKED State Styling --- */
+.locked {
+    border: 3px solid #ced4da; 
+    background-color: #f8f9fa;
+    color: #6c757d;
+}
+
+.locked .topic-icon {
+    color: #adb5bd;
+    filter: blur(1px);
+}
+
+.locked .topic-title {
+    color: #495057;
+}
+
+.locked-status {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 8px 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    background-color: #6c757d;
+    color: white;
+    border-bottom-right-radius: 10px;
+}
+
+.unlock-req {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #dc3545;
+    margin-bottom: 10px;
+}
+
+.locked-btn {
+    background-color: #ced4da;
+    color: #495057;
+    padding: 10px 30px;
+    border-radius: 25px;
+    border: none;
+    font-weight: bold;
+    cursor: not-allowed;
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 1100px) {
+    /* Drop to 2 columns on medium screens */
+    .topic-grid {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+
+@media (max-width: 768px) {
+    /* Stack topics on small screens */
+    .topic-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ervaring - Lessons</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+  <div id="header-container"></div>
+  
+<script>
+  fetch("header.html")
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById("header-container").innerHTML = data;
+    });
+</script>
+  
+ <main class="lesson-container">
+
+ 
+  <div class="back-top">
+    <a href="index.html" class="back-btn">← Back to Dashboard</a>
+  </div>
+
+  <h1 class="lesson-title">📚 Communication Skills Lessons</h1>
+  <p class="lesson-subtext">
+    Select a level below and start learning step by step.
+  </p>
+
+  <div class="lessons-grid">
+    
+    <div class="lesson-card">
+      <h3>Level 1 – Basics of Communication</h3>
+      <video controls class="lesson-video">
+        <source src="videos/communication1.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <a href="#" class="cta-button lessons-cta">Mark Level 1 as Done</a>
+    </div>
+
+  
+    <div class="lesson-card">
+      <h3>Level 2 – Body Language & Tone</h3>
+      <video controls class="lesson-video">
+        <source src="videos/communication2.mp4" type="video/mp4" />
+      </video>
+      <a href="#" class="cta-button lessons-cta">Mark Level 2 as Done</a>
+    </div>
+
+    
+    <div class="lesson-card">
+      <h3>Level 3 – Active Listening & Feedback</h3>
+      <video controls class="lesson-video">
+        <source src="videos/communication3.mp4" type="video/mp4" />
+      </video>
+      <a href="#" class="cta-button lessons-cta">Mark Level 3 as Done</a>
+    </div>
+  </div>
+</main>
+
+<script type="module" src="firebase-config.js"></script>
+<script type="module" src="script.js"></script>
+<script type="module" src="header.js"></script>
+
+  <footer class="main-footer">
+    &copy; 2025 Ervaring. All rights reserved.
+  </footer>
+</body>
+</html>

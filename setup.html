@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ervaring - Complete Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Load Header -->
+<div id="header-container"></div>
+<script>
+  fetch("header.html")
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById("header-container").innerHTML = data;
+    });
+</script>
+
+  <section class="profile-setup">
+    <h2>Complete Your Profile</h2>
+    <form id="setupForm">
+      <label>Name:</label>
+      <input type="text" id="name" required>
+
+      <label>Gender:</label>
+      <select id="gender" required>
+        <option value="">Select gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label>Age:</label>
+      <input type="number" id="age" min="10" max="100" required>
+
+      <label>Email:</label>
+      <input type="email" id="email" required>
+
+      <button type="submit" class="cta-button">Save & Continue</button>
+    </form>
+  </section>
+
+ <script type="module">
+  import { auth, db } from "./firebase-config.js";
+  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  const setupForm = document.getElementById("setupForm");
+
+  let currentUser = null;
+
+  // ✅ Wait until Firebase confirms the user state
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      currentUser = user;
+      console.log("✅ User detected:", user.email);
+    } else {
+      console.warn("⚠️ No user signed in. Redirecting to login...");
+      window.location.href = "login.html";
+    }
+  });
+
+  // ✅ Handle form submission only when user is confirmed
+  setupForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (!currentUser) {
+      alert("No user logged in. Please sign in again.");
+      window.location.href = "login.html";
+      return;
+    }
+
+    const name = document.getElementById("name").value.trim();
+    const gender = document.getElementById("gender").value;
+    const age = parseInt(document.getElementById("age").value);
+    const email = document.getElementById("email").value.trim();
+
+    try {
+      // Save data to Firestore
+      await setDoc(doc(db, "users", currentUser.uid), {
+        name,
+        gender,
+        age,
+        email,
+        role: "Student",
+        lessonsCompleted: 0,
+        totalLessons: 15,
+        progress: 0,
+        badges: [],
+        profilePic: "default profile avatar.png",
+      });
+
+      alert("✅ Profile setup complete!");
+      // Redirect to Profile
+      window.location.href = "profile.html";
+    } catch (error) {
+      console.error("❌ Error saving profile:", error);
+      alert("Something went wrong. Please try again.");
+    }
+  });
+</script>
+<script type="module" src="header.js"></script>
+
+
+
+  </script>
+</body>
+</html>

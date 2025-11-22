@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ervaring - Home Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* --- Small addition for user avatar on header --- */
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .user-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      border: 2px solid #ddd;
+      object-fit: cover;
+    }
+    .user-name {
+      font-weight: 600;
+      font-size: 15px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+    
+  <div id="header-container"></div>
+<script>
+  fetch("header.html")
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById("header-container").innerHTML = data;
+    });
+</script>
+
+  <main class="dashboard-container">
+    <section class="profile-card transparent">
+      <img src="ChatGPT Image Nov 9, 2025, 11_04_29 PM.png" alt="Character Image" class="character-img">
+      <h2>Welcome to Ervaring!!</h2>
+    </section>
+
+    <section class="dashboard-modules">
+      <!-- Row 1 -->
+      <div class="module lessons-module">
+        <h3>Lessons</h3>
+        <p>Continue your learning journey.</p>
+        <a href="lessons.html" class="cta-button lessons-cta">Go to Lessons</a>
+      </div>
+
+      <div class="module assignment-module">
+        <h3>Assignments</h3>
+        <p>3 New Assignments Due!</p>
+        <a href="assignments.html" class="cta-button assignments-cta">View Assignments</a>
+      </div>
+
+      <div class="module games-module">
+        <h3>Interactive Games</h3>
+        <p>Fun way to practice skills.</p>
+        <a href="games.html" class="cta-button games-cta">Play Games</a>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="module progress-module">
+        <h3>Progress</h3>
+        <p>Your current learning progress:</p>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 70%;"></div>
+        </div>
+        <p class="progress-text">70% Completed</p>
+        <a href="progress.html" class="cta-button progress-cta">View Progress</a>
+      </div>
+
+      <div class="module badges-module">
+        <h3>Badges Earned</h3>
+        <div class="badges-container"></div>
+        <p class="badges-count">3 Badges Earned!</p>
+        <a href="badges.html" class="cta-button badges-cta">View Badges</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    &copy; 2025 Ervaring. All rights reserved.
+  </footer>
+
+  <!-- 🔥 Firebase Dynamic Logic -->
+  <script type="module">
+import { auth } from "./firebase-config.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { db } from "./firebase-config.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const nav = document.querySelector(".main-nav ul");
+
+onAuthStateChanged(auth, async (user) => {
+  nav.innerHTML = ""; // Clear nav
+
+  if (user) {
+    // USER LOGGED IN
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
+    const userData = userSnap.exists() ? userSnap.data() : {};
+
+    const name = userData.name || "User";
+    const profilePic = userData.profilePic || "default profile avatar.png";
+
+    nav.innerHTML = `
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="lessons.html">Lessons</a></li>
+
+      <li class="profile-nav">
+        <img src="${profilePic}" class="nav-avatar" id="navAvatar">
+        <span class="nav-name">${name}</span>
+      </li>
+
+      <li><a href="#" id="logoutBtn">Logout</a></li>
+    `;
+
+    // Go to profile page
+    document.getElementById("navAvatar").addEventListener("click", () => {
+      window.location.href = "profile.html";
+    });
+
+    // Logout → go to landing.html
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      localStorage.clear();
+      window.location.href = "landing.html";
+    });
+
+  } else {
+    // USER NOT LOGGED IN
+    // ❌ NO LOGIN / SIGNIN SHOULD SHOW ON HOME PAGE
+    nav.innerHTML = `
+      <li><a href="landing.html">Home</a></li>
+      <li><a href="landing.html">Lessons</a></li>
+    `;
+
+    // If user tries to open dashboard without login → go to landing
+    if (!location.href.includes("landing.html")) {
+      window.location.href = "landing.html";
+    }
+  }
+});
+</script>
+
+
+<style>
+/* === Restore Original Header Look === */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 20px 80px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+}
+
+.logo-img {
+  height: 45px;
+}
+
+/* Navigation Menu */
+.main-nav ul {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 35px;
+}
+
+.main-nav ul li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.main-nav ul li a:hover,
+.main-nav ul li a.active {
+  color: #007bff;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 2px;
+}
+
+/* Profile section (User avatar + name) */
+.profile-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+}
+
+.nav-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  object-fit: cover;
+  border: 2px solid #4CAF50;
+}
+
+.nav-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 15px;
+}
+
+/* Logout button style */
+#logoutBtn {
+  background: transparent;
+  border: none;
+  color: #ff3b30;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+#logoutBtn:hover {
+  color: #d93025;
+}
+</style>
+
+
+
+  <script src="script.js"></script>
+  <script type="module" src="header.js"></script>
+</body>
+</html>

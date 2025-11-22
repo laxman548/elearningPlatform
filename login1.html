@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ervaring - Login</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <style>
+    /* ====== GENERAL PAGE STYLE ====== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f6f8fb;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 40px 35px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      width: 380px;
+      text-align: center;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 24px;
+      color: #222;
+      margin-bottom: 25px;
+    }
+
+    /* ====== INPUT BOXES ====== */
+    .input-box {
+      position: relative;
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    .input-box i {
+      position: absolute;
+      top: 38px;
+      left: 12px;
+      font-size: 18px;
+      color: #666;
+    }
+
+    .input-box label {
+      display: block;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 12px 15px 12px 40px; /* Add padding-left for icon space */
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.3s;
+      box-sizing: border-box;
+    }
+
+    .input-box input:focus {
+      border-color: #4CAF50;
+      box-shadow: 0 0 6px rgba(76, 175, 80, 0.3);
+    }
+
+    /* ====== REMEMBER + FORGOT ====== */
+    .forgot-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #333;
+    }
+
+    .forgot-section a {
+      color: #2196F3;
+      text-decoration: none;
+    }
+
+    .forgot-section a:hover {
+      text-decoration: underline;
+    }
+
+    /* ====== BUTTON ====== */
+    .btn {
+      background: linear-gradient(to right, #4CAF50, #2196F3);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      width: 100%;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: linear-gradient(to right, #2196F3, #4CAF50);
+    }
+
+    /* ====== SOCIAL ICONS ====== */
+    .social-media {
+      margin-top: 20px;
+    }
+
+    .social-media i {
+      font-size: 24px;
+      margin: 0 10px;
+      color: #555;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .social-media i:hover {
+      color: #2196F3;
+      transform: scale(1.1);
+    }
+
+    /* ====== SIGNUP LINK ====== */
+    .register-link {
+      margin-top: 25px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .register-link a {
+      color: #2196F3;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Login Form -->
+    <div class="Form login-form active">
+      <h2>Welcome Back</h2>
+      <form id="loginForm">
+        <div class="input-box">
+          <i class="bx bxs-envelope"></i>
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="Enter Your Email*" required />
+        </div>
+
+        <div class="input-box">
+          <i class="bx bxs-lock"></i>
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter Your Password*" required />
+        </div>
+
+        <div class="forgot-section">
+          <span><input type="checkbox" id="rememberMe"> Remember Me</span>
+          <span><a href="#">Forgot Password?</a></span>
+        </div>
+
+        <button type="submit" class="btn">Login</button>
+      </form>
+
+      <p>Or login using</p>
+      <div class="social-media">
+        <i class="bx bxl-facebook"></i>
+        <i class="bx bxl-google"></i>
+        <i class="bx bxl-twitter"></i>
+      </div>
+
+      <p class="register-link">Don’t have an account? <a href="login.html">Sign Up</a></p>
+    </div>
+  </div>
+
+  <!-- 🔥 Firebase Login Script -->
+  <script type="module">
+    import { auth } from "./firebase-config.js";
+    import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const loginForm = document.getElementById("loginForm");
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+
+      try {
+        // Firebase sign-in
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+
+        // Store user ID locally for session tracking
+        localStorage.setItem("userId", user.uid);
+
+        alert("✅ Login successful! Redirecting...");
+        window.location.href = "index.html"; // Redirect to home page
+      } catch (error) {
+        if (error.code === "auth/invalid-credential" || error.code === "auth/wrong-password") {
+          alert("⚠️ Incorrect email or password. Please try again.");
+        } else {
+          alert("⚠️ " + error.message);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

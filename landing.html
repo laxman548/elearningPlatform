@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ervaring — Learn soft skills</title>
+
+  <style>
+    :root{
+      --bg: #f6f9fc;
+      --card: #ffffff;
+      --muted: #65707a;
+      --primary: #0b76f2;
+      --accent: #ff8a00;
+      --radius: 14px;
+      --gap: 22px;
+      --container-max: 1200px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Inter",sans-serif;
+      background:var(--bg);
+      color:#222;
+    }
+
+    /* HEADER */
+    header.site-header{
+      background:white;
+      box-shadow:0 6px 18px rgba(11,22,32,0.04);
+      position:sticky;top:0;z-index:20;
+    }
+    .site-header .wrap{
+      max-width:var(--container-max);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 22px;
+    }
+    .logo img{height:55px;}
+
+    /* GET STARTED BUTTON */
+    .btn-login{
+      padding:10px 20px;
+      border-radius:10px;
+      background:linear-gradient(90deg,#0b76f2,#00c6ff);
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    /* HERO SECTION (unchanged) */
+    .wrap {max-width:var(--container-max);margin:0 auto;padding:28px 22px;}
+    .hero{display:grid;grid-template-columns:1fr 520px;gap:44px;align-items:center;}
+    .hero-left{
+      background:white;border-radius:14px;padding:30px;
+      display:flex;justify-content:center;align-items:center;
+    }
+    .hero-left img{max-width:100%;border-radius:12px;}
+
+    .hero-right{display:flex;flex-direction:column;gap:18px;}
+    .intro-text h1{margin:0;font-size:28px;}
+    .intro-text p{margin:0;color:var(--muted);}
+
+    .modules{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:10px;}
+    .module {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 18px;
+  min-height: 90px;
+  box-shadow: 0 6px 18px rgba(12,25,36,0.04);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: default;
+  user-select: none;
+  transition: 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Animated Shine Layer --- */
+.module::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(255,255,255,0.55),
+      transparent
+  );
+  transform: skewX(-25deg);
+  transition: 0.6s ease;
+  opacity: 0;
+}
+
+.module:hover::before {
+  left: 130%;
+  opacity: 1;
+}
+
+/* --- Your original hover effect kept same --- */
+.module:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, #fafbff, #eef3ff);
+}
+
+    .module .dot{
+      width:46px;height:46px;border-radius:10px;color:white;
+      display:flex;justify-content:center;align-items:center;font-weight:700;
+    }
+    .dot.growth{background:linear-gradient(90deg,#25b55d,#1ea77c);}
+    .dot.comm{background:linear-gradient(90deg,#f2b400,#ff8a00);}
+    .dot.time{background:linear-gradient(90deg,#4aa0ff,#1e76ff);}
+    .dot.lead{background:linear-gradient(90deg,#9b59b6,#7c4ba6);}
+    .dot.self{background:linear-gradient(90deg,#ff6b6b,#ff8fa7);}
+    .dot.problem{background:linear-gradient(90deg,#00c6ff,#00a3ff);}
+    .dot.stress{background:linear-gradient(90deg,#f39c12,#f78b00);}
+    .dot.team{background:linear-gradient(90deg,#50c878,#2aa359);}
+
+    /* POPUP BACKDROP */
+    .popup-backdrop{
+      position:fixed;top:0;left:0;width:100%;height:100%;
+      background:rgba(0,0,0,0.4);
+      display:none;justify-content:center;align-items:center;
+      backdrop-filter:blur(6px);
+      z-index:200;
+    }
+
+    /* POPUP BOX */
+    .popup-box{
+      background:white;
+      padding:30px;
+      border-radius:14px;
+      width:320px;
+      text-align:center;
+      box-shadow:0 10px 28px rgba(0,0,0,0.18);
+      animation:popupFade 0.25s ease-out;
+    }
+    @keyframes popupFade{
+      from{opacity:0;transform:scale(0.8);}
+      to{opacity:1;transform:scale(1);}
+    }
+
+    .popup-title{
+      font-size:22px;font-weight:700;margin-bottom:20px;
+    }
+
+    .popup-btn{
+      width:100%;
+      padding:12px;
+      border-radius:8px;
+      margin:8px 0;
+      border:none;
+      font-size:15px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .login-btn{background:#0b76f2;color:white;}
+    .signup-btn{background:#ff8a00;color:white;}
+    .close-popup{
+      margin-top:10px;
+      cursor:pointer;
+      color:#555;
+      font-size:14px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="wrap">
+    <div class="logo">
+      <img src="logo.png" alt="Ervaring">
+    </div>
+
+    <div>
+      <button class="btn-login" id="openPopup">Get Started</button>
+    </div>
+  </div>
+</header>
+
+<!-- POPUP -->
+<div class="popup-backdrop" id="popup">
+  <div class="popup-box">
+    <div class="popup-title">Welcome to Ervaring</div>
+
+    <button class="popup-btn login-btn" onclick="window.location.href='login1.html'">
+      Login
+    </button>
+
+    <button class="popup-btn signup-btn" onclick="window.location.href='login.html'">
+      Sign Up
+    </button>
+
+    <div class="close-popup" id="closePopup">Close</div>
+  </div>
+</div>
+
+<!-- PAGE CONTENT (unchanged) -->
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-left">
+        <img src="genric page pic.png">
+      </div>
+
+      <div class="hero-right">
+        <div class="intro-text">
+          <h1>Grow soft skills with Ervaring</h1>
+          <p>Interactive lessons, mini-games and badges to build key soft skills.</p>
+        </div>
+
+        <div class="modules">
+          <div class="module"><div class="dot growth">GM</div><div><h4>Growth Mindset</h4></div></div>
+          <div class="module"><div class="dot comm">CO</div><div><h4>Communication</h4></div></div>
+          <div class="module"><div class="dot time">TM</div><div><h4>Time Management</h4></div></div>
+          <div class="module"><div class="dot lead">LD</div><div><h4>Leadership</h4></div></div>
+          <div class="module"><div class="dot self">SA</div><div><h4>Self Awareness</h4></div></div>
+          <div class="module"><div class="dot problem">PS</div><div><h4>Problem Solving</h4></div></div>
+          <div class="module"><div class="dot stress">SM</div><div><h4>Stress Mgmt</h4></div></div>
+          <div class="module"><div class="dot team">TW</div><div><h4>Teamwork</h4></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  const popup = document.getElementById("popup");
+  document.getElementById("openPopup").onclick = () => popup.style.display = "flex";
+  document.getElementById("closePopup").onclick = () => popup.style.display = "none";
+</script>
+
+</body>
+</html>
